@@ -19,7 +19,6 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -114,27 +113,110 @@
 
   /* Projects */
   #projects { background: #fff; }
-  .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-  @media (max-width: 900px) { .projects { grid-template-columns: 1fr; } }
-  .project { border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; background: var(--bg); display: flex; flex-direction: column; }
-  .project-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 4px; }
-  .project h3 { color: var(--navy); font-size: 1.15rem; }
-  .tag { font-size: .72rem; font-weight: 600; background: #e6f4ea; color: var(--green); padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
-  .project .meta { font-size: .82rem; color: var(--muted); margin-bottom: 14px; }
-  .growth { display: flex; gap: 22px; margin-bottom: 10px; }
-  .growth b { font-size: 1.35rem; color: var(--ink); display: block; line-height: 1.1; }
-  .growth span { font-size: .74rem; color: var(--muted); }
-  .chart-box { position: relative; height: 190px; margin: 6px 0 16px; }
-  .kw-label { font-size: .78rem; font-weight: 600; color: var(--ink-2); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
-  .kws { display: flex; flex-wrap: wrap; gap: 8px; }
-  .kw { background: #fff; border: 1px solid var(--line); padding: 5px 11px; border-radius: 20px; font-size: .8rem; color: var(--ink); display: inline-flex; align-items: center; gap: 6px; }
-  .kw::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+  #projects .meta { font-size: .86rem; color: var(--ink-2); }
+  .tag { font-size: .76rem; font-weight: 600; background: #e6f4ea; color: #17702f; padding: 4px 12px; border-radius: 20px; white-space: nowrap; }
+  .tag.neutral { background: #e8f1fd; color: #1558b0; }
+  .case-note { font-size: .84rem; color: var(--ink-2); }
 
-  /* Overview chart */
-  .overview { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; margin-bottom: 30px; }
-  .overview h3 { color: var(--navy); font-size: 1.1rem; }
-  .overview .meta { font-size: .85rem; color: var(--muted); margin-bottom: 10px; }
-  .overview .chart-box { height: 280px; }
+  /* Clicks per project */
+  .overview { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; margin-bottom: 30px; }
+  .overview h3 { color: var(--navy); font-size: 1.15rem; }
+  .panels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; margin: 24px 0 18px; }
+  .panel h4 { font-size: .92rem; color: var(--navy); margin-bottom: 8px; }
+  .panel ul { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; align-items: end; height: 170px; }
+  .panel li { display: flex; flex-direction: column; justify-content: flex-end; text-align: center; font-variant-numeric: tabular-nums; }
+  .panel b { font-size: .86rem; font-weight: 600; }
+  .panel i { display: block; background: var(--accent); border-radius: 4px 4px 0 0; }
+  .panel span { font-size: .75rem; color: var(--ink-2); border-top: 1px solid #b9c4cf; padding-top: 4px; }
+  .panel .none b { color: var(--ink-2); font-weight: 400; }
+  @media (max-width: 900px) { .panels { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); } }
+
+  /* Case studies */
+  .cases { display: grid; gap: 26px; }
+  .case { border: 1px solid var(--line); border-radius: 20px; padding: 36px; background: var(--bg); scroll-margin-top: 84px; min-width: 0; }
+  .case-top { display: grid; grid-template-columns: 1fr 1.15fr; gap: 52px; }
+  .case-top > *, .case-detail > * { min-width: 0; }
+  .case-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .period { font-size: .82rem; color: var(--ink-2); }
+  .case h3 { color: var(--navy); font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.2; margin-bottom: 4px; }
+  .case-text { color: var(--ink); margin: 16px 0; font-size: .97rem; }
+  .site-link { display: inline-flex; align-items: center; gap: 6px; color: #1558b0; font-weight: 600; font-size: .94rem; padding: 4px 0; }
+  .site-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .site-link svg { width: 15px; height: 15px; }
+  .results { list-style: none; }
+  .results li { display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: center; padding: 15px 0; border-bottom: 1px solid #d7dfe7; }
+  .results li:first-child { padding-top: 0; }
+  .results b { font-size: 1.95rem; font-weight: 700; color: var(--navy); line-height: 1.1; white-space: nowrap; letter-spacing: -.02em; }
+  .results span { font-size: .92rem; color: var(--ink-2); line-height: 1.5; }
+  .ranks { padding-top: 18px; }
+  .ranks-label { font-size: .84rem; font-weight: 600; color: var(--navy); }
+  .dots { display: flex; flex-wrap: wrap; gap: 6px; margin: 9px 0; }
+  .ranks i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #a9b6c2; display: inline-block; flex: none; }
+  .ranks i.t3 { background: var(--green); border-color: var(--green); }
+  .ranks i.p1 { background: #a8dab5; border-color: var(--green); }
+  .ranks-key { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .8rem; color: var(--ink-2); }
+  .ranks-key span { display: inline-flex; align-items: center; gap: 6px; }
+  .ranks-key i { width: 11px; height: 11px; }
+  .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 20px; }
+  .chips li { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 5px 13px; font-size: .82rem; color: var(--navy); }
+  .case summary { display: inline-flex; align-items: center; gap: 8px; list-style: none; cursor: pointer; background: var(--navy); color: #fff; font-weight: 600; font-size: .92rem; padding: 11px 22px; border-radius: 30px; transition: background .15s; }
+  .case summary::-webkit-details-marker { display: none; }
+  .case summary:hover { background: var(--navy-2); }
+  .case summary svg { width: 16px; height: 16px; transition: transform .2s; }
+  .case [open] summary svg { transform: rotate(180deg); }
+  .case .less, .case [open] .more { display: none; }
+  .case [open] .less { display: inline; }
+  .case-detail { display: grid; grid-template-columns: 1.45fr 1fr; gap: 36px; margin-top: 26px; }
+  .case-detail h4 { color: var(--navy); font-size: 1rem; margin-bottom: 10px; }
+  .case-detail .case-note { margin: 12px 0 20px; }
+  .case-detail .case-note + h4 { margin-bottom: 0; }
+  .case-detail .case-note:last-child { margin-top: 6px; margin-bottom: 0; }
+  .case-note.foot { margin-top: 18px; }
+  .table-scroll { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+  .case table { width: 100%; border-collapse: collapse; font-size: .86rem; font-variant-numeric: tabular-nums; }
+  .case th, .case td { padding: 9px 14px; text-align: right; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .case th:first-child { text-align: left; }
+  .case tbody tr:last-child > * { border-bottom: 0; }
+  .case thead th { color: var(--navy); font-weight: 600; white-space: nowrap; background: #eef3f8; }
+  .case tbody th { font-weight: 400; color: var(--ink-2); }
+  .case td { font-weight: 500; }
+  .case td small { display: block; font-weight: 400; font-size: .76rem; color: var(--ink-2); }
+  .source { font-size: .8rem; color: var(--ink-2); margin-top: 18px; }
+  .cases-foot { margin-top: 18px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  a:focus-visible, summary:focus-visible, .table-scroll:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  /* More clients */
+  .more-clients { margin-top: 72px; }
+  .more-clients .title { margin-bottom: 22px; }
+  .client-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .project { border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; background: var(--bg); scroll-margin-top: 84px; }
+  .project.wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.9fr; gap: 40px; }
+  .project h3 { color: var(--navy); font-size: 1.15rem; }
+  .project .meta { margin-bottom: 18px; }
+  .project.wide h3 { font-size: 1.5rem; }
+  .kw-label { font-size: .86rem; font-weight: 600; color: var(--navy); margin-bottom: 10px; }
+  .kws { display: flex; flex-wrap: wrap; gap: 8px; }
+  .kw { background: #fff; border: 1px solid var(--line); padding: 5px 12px; border-radius: 20px; font-size: .82rem; color: var(--ink); display: inline-flex; align-items: center; gap: 7px; }
+  .kw::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); flex: none; }
+  .target .kw::before { background: none; border: 1.5px solid var(--accent); }
+
+  @media (max-width: 900px) {
+    .case-top, .case-detail, .project.wide { grid-template-columns: 1fr; gap: 28px; }
+    .client-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .case, .overview { padding: 24px 18px; }
+    .results li { grid-template-columns: 1fr; gap: 4px; }
+    .panels { grid-template-columns: 1fr 1fr; gap: 24px 20px; }
+    .panel ul { gap: 5px; }
+    .panel b { font-size: .8rem; }
+    .case th, .case td { padding: 9px 5px; }
+    .case table { font-size: .75rem; }
+    .case .metrics thead th { white-space: normal; }
+    .case td small { font-size: .68rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
 
   /* Experience */
   .timeline { position: relative; padding-left: 30px; border-left: 3px solid var(--navy); }
@@ -181,6 +263,8 @@
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.44 9.44-9.44 2.52 0 4.89.98 6.67 2.77a9.37 9.37 0 0 1 2.76 6.68c0 5.2-4.24 9.43-9.44 9.43zm8.03-17.47A11.3 11.3 0 0 0 12.05.7C5.8.7.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.3l5.7-1.5a11.3 11.3 0 0 0 5.74 1.47h.01c6.26 0 11.35-5.1 11.35-11.36 0-3.03-1.18-5.88-3.32-8.02z"/></symbol>
   <symbol id="i-call" viewBox="0 0 24 24"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></symbol>
 </svg>
 
 <nav>
@@ -219,7 +303,7 @@
       <p class="sub">Search Console · Analytics · Google Ads</p>
       <div class="stats">
         <div><b>4+</b><span>Years Exp.</span></div>
-        <div><b>26</b><span>Page-1 Keywords</span></div>
+        <div><b>31</b><span>Page-1 Keywords</span></div>
         <div><b>4</b><span>Countries</span></div>
       </div>
     </div>
@@ -230,7 +314,7 @@
   <div class="wrap">
     <div><b>4+</b><span>Years in Digital Marketing</span></div>
     <div><b>5</b><span>Featured SEO Projects</span></div>
-    <div><b>26</b><span>Ranked Keywords</span></div>
+    <div><b>31</b><span>Keywords on Google Page 1</span></div>
     <div><b>4</b><span>Markets: IN · UAE · OM · KW</span></div>
   </div>
 </div>
@@ -240,15 +324,360 @@
   <div class="wrap">
     <div class="eyebrow">Project Performance</div>
     <h2 class="title">Real Clients. Real Rankings.</h2>
-    <p class="lead">A snapshot of SEO projects I've worked on – growth in organic traffic and the high-intent keywords now ranking on Google.</p>
+    <p class="lead">Growth in rankings, leads and local visibility across education, real estate, cleaning services and agency clients in Kerala and Kuwait.</p>
 
     <div class="overview">
-      <h3>Organic traffic growth: all projects</h3>
-      <p class="meta">Monthly organic clicks (Google Search Console), combined across featured projects</p>
-      <div class="chart-box"><canvas id="overviewChart" aria-label="Combined organic traffic growth chart" role="img"></canvas></div>
+      <h3>Organic clicks from Google, by project</h3>
+      <p class="meta">Google Search Console, 28-day windows, Sept – Nov 2026. Each project has its own scale.</p>
+      <div class="panels">
+        <div class="panel"><h4>NEW10'S</h4><ul><li><b>4,300</b><i style="height:110px"></i><span>Sept</span></li><li class="none"><b>*</b><i></i><span>Oct</span></li><li><b>3,870</b><i style="height:99px"></i><span>Nov</span></li></ul></div>
+        <div class="panel"><h4>Bayleaf</h4><ul><li class="none"><b>–</b><i></i><span>Sept</span></li><li><b>48</b><i style="height:98px"></i><span>Oct</span></li><li><b>54</b><i style="height:110px"></i><span>Nov</span></li></ul></div>
+        <div class="panel"><h4>SA Homes</h4><ul><li class="none"><b>–</b><i></i><span>Sept</span></li><li><b>172</b><i style="height:91px"></i><span>Oct</span></li><li><b>208</b><i style="height:110px"></i><span>Nov</span></li></ul></div>
+        <div class="panel"><h4>Leadlord</h4><ul><li class="none"><b>–</b><i></i><span>Sept</span></li><li><b>100</b><i style="height:110px"></i><span>Oct</span></li><li class="none"><b>–</b><i></i><span>Nov</span></li></ul></div>
+        <div class="panel"><h4>Looptales KW</h4><ul><li class="none"><b>–</b><i></i><span>Sept</span></li><li><b>15</b><i style="height:110px"></i><span>Oct</span></li><li class="none"><b>–</b><i></i><span>Nov</span></li></ul></div>
+      </div>
+      <p class="case-note">A dash means no data for that month. * NEW10'S October data covers non-branded searches only (568 clicks), so it is not plotted against the other months.</p>
     </div>
 
-    <div class="projects" id="projectGrid"></div>
+    <div class="cases">
+      <article class="case" id="new10s">
+        <div class="case-top">
+          <div class="case-intro">
+            <div class="case-tags"><span class="tag">15 of 16 on page 1</span><span class="period">Sept – Nov 2026</span></div>
+            <h3>NEW10'S</h3>
+            <p class="meta">Education · Online and offline tuition centre · Kerala, 10 locations</p>
+            <p class="case-text">I handle SEO, content and Google Business Profiles for NEW10'S across 10 branches. By October, nine of its priority keywords ranked first on Google, up from one in September.</p>
+            <a class="site-link" href="https://new10s.in/" target="_blank" rel="noopener">new10s.in <svg aria-hidden="true"><use href="#i-out"/></svg></a>
+          </div>
+          <div>
+          <ul class="results">
+          <li><b>11 of 16</b><span>priority keywords in Google’s top 3, up from 5 in September</span></li>
+          <li><b>843</b><span>Business Profile actions in November, up 17.6% on October</span></li>
+          <li><b>+21.9%</b><span>website users in November (3,431 to 4,182), with engagement time up from 53s to 1m 23s</span></li>
+          </ul>
+          <div class="ranks">
+            <div class="ranks-label">16 priority keywords, Oct 2026</div>
+            <div class="dots" aria-hidden="true"><i class="t3"></i><i class="t3"></i><i class="t3"></i><i class="t3"></i><i class="t3"></i><i class="t3"></i><i class="t3"></i><i class="t3"></i><i class="t3"></i><i class="t3"></i><i class="t3"></i><i class="p1"></i><i class="p1"></i><i class="p1"></i><i class="p1"></i><i></i></div>
+            <div class="ranks-key"><span><i class="t3"></i>11 in top 3</span><span><i class="p1"></i>4 more on page 1</span><span><i></i>1 on page 2 or lower</span></div>
+          </div>
+          </div>
+        </div>
+        <ul class="chips" aria-label="Services delivered"><li>On-page SEO</li><li>Blog content</li><li>Guest posting</li><li>Local SEO</li><li>Google Business Profile, 10 branches</li><li>GA4 event tracking</li><li>Bing and AI-search monitoring</li><li>Monthly reporting</li></ul>
+        <details>
+          <summary><span class="more">View details</span><span class="less">Hide details</span><span class="sr"> for NEW10'S</span><svg aria-hidden="true"><use href="#i-down"/></svg></summary>
+          <div class="case-detail">
+          <div><h4>Month by month</h4>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="NEW10&#x27;S metrics"><table class="metrics">
+            <thead><tr><th scope="col">Metric</th><th scope="col">Sept 2026</th><th scope="col">Oct 2026</th><th scope="col">Nov 2026</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Website users (GA4)</th><td>~4,000 <small>active users</small></td><td>3,431</td><td>4,182</td></tr>
+            <tr><th scope="row">Organic Search users (GA4)</th><td>–</td><td>1,502 (43.8%)</td><td>1,650 (39.5%)</td></tr>
+            <tr><th scope="row">Avg. engagement time</th><td>41s</td><td>53s</td><td>1m 23s</td></tr>
+            <tr><th scope="row">Google clicks</th><td>4,300</td><td>568 <small>non-branded</small></td><td>3,870</td></tr>
+            <tr><th scope="row">Google impressions</th><td>46,500</td><td>30,500 <small>non-branded</small></td><td>42,200</td></tr>
+            <tr><th scope="row">Avg. position</th><td>–</td><td>7.8 <small>non-branded</small></td><td>7.3</td></tr>
+            <tr><th scope="row">Avg. CTR</th><td>9.3%</td><td>1.9% <small>non-branded</small></td><td>9.2%</td></tr>
+            <tr><th scope="row">Google AI features impressions</th><td>8,480</td><td>–</td><td>9,690</td></tr>
+            <tr><th scope="row">Bing clicks</th><td>–</td><td>~1,000</td><td>~1,000</td></tr>
+            <tr><th scope="row">Bing impressions</th><td>–</td><td>10,400</td><td>9,300</td></tr>
+            <tr><th scope="row">Bing CTR</th><td>–</td><td>9.87%</td><td>10.98%</td></tr>
+            <tr><th scope="row">Bing AI citations</th><td>–</td><td>669</td><td>–</td></tr>
+            <tr><th scope="row">Business Profile views</th><td>–</td><td>8,446</td><td>9,170</td></tr>
+            <tr><th scope="row">Business Profile calls</th><td>291</td><td>192</td><td>190</td></tr>
+            <tr><th scope="row">Direction requests</th><td>–</td><td>449</td><td>540</td></tr>
+            <tr><th scope="row">Business Profile website clicks</th><td>42</td><td>36</td><td>60</td></tr>
+            <tr><th scope="row">Business Profile chat / WhatsApp</th><td>93</td><td>40</td><td>53</td></tr>
+            <tr><th scope="row">Website leads</th><td>262</td><td>318</td><td>–</td></tr>
+            <tr><th scope="row">Website WhatsApp clicks (GA4)</th><td>461</td><td>413</td><td>476</td></tr>
+            <tr><th scope="row">Website call clicks (GA4)</th><td>–</td><td>37</td><td>55</td></tr>
+            </tbody></table></div></div>
+          <div><h4>Moved to #1 by October</h4>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="NEW10&#x27;S keywords"><table class="kwt">
+            <thead><tr><th scope="col">Keyword</th><th scope="col">Sept</th><th scope="col">Oct</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">cbse online tuition kerala</th><td>6</td><td>1</td></tr>
+            <tr><th scope="row">tuition centre in aluva</th><td>3</td><td>1</td></tr>
+            <tr><th scope="row">tuition centre in Thrissur</th><td>3</td><td>1</td></tr>
+            <tr><th scope="row">best tuition centre for kerala state syllabus</th><td>5</td><td>1</td></tr>
+            <tr><th scope="row">cbse tution for 10th class in kerala</th><td>8</td><td>1</td></tr>
+            <tr><th scope="row">CBSE online tuition</th><td>4</td><td>1</td></tr>
+            </tbody></table></div>
+          <p class="case-note">Across all 16 keywords, September to October: page 1 went from 13 to 15, top 3 from 5 to 11, and position 1 from 1 to 9.</p><h4>Content delivered</h4><p class="case-note">6 blogs, 4 pages, 2 coaching pages (LSS, NMMS) and 2 guest posts.</p></div>
+          </div>
+        <p class="case-note foot">October Google Search Console figures cover non-branded searches only, so they are not comparable with September or November.</p>
+        </details>
+        <p class="source">Data source: Google Search Console, GA4, Google Business Profile · Sept – Nov 2026</p>
+      </article>
+      <article class="case" id="bayleaf">
+        <div class="case-top">
+          <div class="case-intro">
+            <div class="case-tags"><span class="tag">12 of 14 on page 1</span><span class="period">Oct – Nov 2026</span></div>
+            <h3>Bayleaf</h3>
+            <p class="meta">Home and deep cleaning services · Thrissur, Kerala</p>
+            <p class="case-text">I run service-page SEO, content and local SEO for Bayleaf. In one month, calls from its Google Business Profile went from 65 to 147.</p>
+            <a class="site-link" href="https://bayleafclean.com/" target="_blank" rel="noopener">bayleafclean.com <svg aria-hidden="true"><use href="#i-out"/></svg></a>
+          </div>
+          <div>
+          <ul class="results">
+          <li><b>+151%</b><span>Business Profile interactions, from 132 to 332</span></li>
+          <li><b>+38.5%</b><span>website leads, from 13 in October to 18 in November</span></li>
+          <li><b>12 of 14</b><span>Thrissur cleaning keywords in Google’s top 3, with 6 at position 1</span></li>
+          </ul>
+          <div class="ranks">
+            <div class="ranks-label">14 Thrissur keywords, Nov 2026</div>
+            <div class="dots" aria-hidden="true"><i class="t3"></i><i class="t3"></i><i class="t3"></i><i class="t3"></i><i class="t3"></i><i class="t3"></i><i class="t3"></i><i class="t3"></i><i class="t3"></i><i class="t3"></i><i class="t3"></i><i class="t3"></i><i></i><i></i></div>
+            <div class="ranks-key"><span><i class="t3"></i>12 in top 3</span><span><i></i>2 on page 2 or lower</span></div>
+          </div>
+          </div>
+        </div>
+        <ul class="chips" aria-label="Services delivered"><li>Service-page SEO</li><li>Blog content</li><li>Guest posting</li><li>Local SEO</li><li>Google Business Profile</li><li>GA4 lead tracking</li><li>AI-features monitoring</li><li>Monthly reporting</li></ul>
+        <details>
+          <summary><span class="more">View details</span><span class="less">Hide details</span><span class="sr"> for Bayleaf</span><svg aria-hidden="true"><use href="#i-down"/></svg></summary>
+          <div class="case-detail">
+          <div><h4>Month by month</h4>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Bayleaf metrics"><table class="metrics">
+            <thead><tr><th scope="col">Metric</th><th scope="col">Oct 2026</th><th scope="col">Nov 2026</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Website leads</th><td>13</td><td>18</td></tr>
+            <tr><th scope="row">Google clicks</th><td>48</td><td>54</td></tr>
+            <tr><th scope="row">Google impressions</th><td>4,770</td><td>14,600</td></tr>
+            <tr><th scope="row">Avg. CTR</th><td>1.0%</td><td>0.4%</td></tr>
+            <tr><th scope="row">Avg. position</th><td>8.7</td><td>8.9</td></tr>
+            <tr><th scope="row">Google AI features impressions</th><td>605</td><td>971</td></tr>
+            <tr><th scope="row">Website traffic (GA4)</th><td>300 <small>sessions</small></td><td>418 <small>users</small></td></tr>
+            <tr><th scope="row">Organic Search share</th><td>147 sessions (49%)</td><td>132 users (31.6%)</td></tr>
+            <tr><th scope="row">Business Profile interactions</th><td>132</td><td>332</td></tr>
+            <tr><th scope="row">Business Profile calls</th><td>65</td><td>147</td></tr>
+            <tr><th scope="row">Direction requests</th><td>53</td><td>119</td></tr>
+            <tr><th scope="row">Business Profile website clicks</th><td>14</td><td>66</td></tr>
+            <tr><th scope="row">Business Profile WhatsApp clicks</th><td>15</td><td>20</td></tr>
+            <tr><th scope="row">Website call clicks (GA4)</th><td>7</td><td>43</td></tr>
+            <tr><th scope="row">Website form submits (GA4)</th><td>–</td><td>21</td></tr>
+            </tbody></table></div></div>
+          <div><h4>New service keywords in November</h4>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Bayleaf keywords"><table class="kwt">
+            <thead><tr><th scope="col">Keyword</th><th scope="col">Position</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">appliance exterior cleaning in thrissur</th><td>1</td></tr>
+            <tr><th scope="row">wall and ceiling cleaners in Thrissur</th><td>1</td></tr>
+            <tr><th scope="row">apartment cleaners in Thrissur</th><td>1</td></tr>
+            <tr><th scope="row">window cleaning in Thrissur</th><td>3</td></tr>
+            </tbody></table></div>
+          <p class="case-note">On the original 9 keywords, September to October: top 3 went from 3 to 7, and position 1 from 1 to 4. Five service keywords were added in November.</p><h4>Content delivered</h4><p class="case-note">4 blogs, 4 service pages (Apartment, Sofa, Appliance Exterior, Window &amp; Door Frame Wipe Down) and 2 guest posts.</p></div>
+          </div>
+        <p class="case-note foot">October website traffic is counted in sessions and November in users, so the two are not comparable.</p>
+        </details>
+        <p class="source">Data source: Google Search Console, GA4, Google Business Profile · Oct – Nov 2026</p>
+      </article>
+      <article class="case" id="sa-homes">
+        <div class="case-top">
+          <div class="case-intro">
+            <div class="case-tags"><span class="tag neutral">Enquiries growing</span><span class="period">Oct – Nov 2026</span></div>
+            <h3>SA Homes</h3>
+            <p class="meta">Real estate · Flats and apartments builder · Palakkad, Kerala</p>
+            <p class="case-text">I set up search and enquiry tracking for SA Homes, then optimized its 2 BHK and 3 BHK flats pages. WhatsApp enquiry clicks reached 702 in November.</p>
+            <a class="site-link" href="https://sahomes.in/" target="_blank" rel="noopener">sahomes.in <svg aria-hidden="true"><use href="#i-out"/></svg></a>
+          </div>
+          <div>
+          <ul class="results">
+          <li><b>+28.8%</b><span>WhatsApp enquiry clicks, from 545 to 702</span></li>
+          <li><b>+20.9%</b><span>Google clicks, from 172 to 208, with impressions up 28.7%</span></li>
+          <li><b>14</b><span>website leads in November, with 10 form submits</span></li>
+          </ul>
+          <div class="ranks">
+            <div class="ranks-label">5 Palakkad keywords, Nov 2026 baseline</div>
+            <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="ranks-key"><span><i></i>5 on pages 2–3</span></div>
+          </div>
+          </div>
+        </div>
+        <ul class="chips" aria-label="Services delivered"><li>Google product integrations</li><li>Bing Webmaster setup</li><li>GA4 event tracking</li><li>Page SEO</li><li>Blog content</li><li>Keyword baseline tracking</li><li>Monthly reporting</li></ul>
+        <details>
+          <summary><span class="more">View details</span><span class="less">Hide details</span><span class="sr"> for SA Homes</span><svg aria-hidden="true"><use href="#i-down"/></svg></summary>
+          <div class="case-detail">
+          <div><h4>Month by month</h4>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="SA Homes metrics"><table class="metrics">
+            <thead><tr><th scope="col">Metric</th><th scope="col">Oct 2026</th><th scope="col">Nov 2026</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Google clicks</th><td>172</td><td>208</td></tr>
+            <tr><th scope="row">Google impressions</th><td>1,220</td><td>1,570</td></tr>
+            <tr><th scope="row">Avg. CTR</th><td>14.1%</td><td>13.3%</td></tr>
+            <tr><th scope="row">Avg. position</th><td>7.9</td><td>8.0</td></tr>
+            <tr><th scope="row">WhatsApp clicks (GA4)</th><td>545</td><td>702</td></tr>
+            <tr><th scope="row">Call clicks (GA4)</th><td>2</td><td>7</td></tr>
+            <tr><th scope="row">Form submits (GA4)</th><td>–</td><td>10</td></tr>
+            <tr><th scope="row">Website leads</th><td>–</td><td>14</td></tr>
+            <tr><th scope="row">Website users (GA4)</th><td>–</td><td>373</td></tr>
+            <tr><th scope="row">Organic Search users (GA4)</th><td>–</td><td>189 (50.7%)</td></tr>
+            </tbody></table></div></div>
+          <div><h4>Keyword baseline, November</h4>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="SA Homes keywords"><table class="kwt">
+            <thead><tr><th scope="col">Keyword</th><th scope="col">Page</th><th scope="col">Position</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">3 bhk flats in palakkad</th><td>2</td><td>8</td></tr>
+            <tr><th scope="row">apartments in palakkad</th><td>3</td><td>1</td></tr>
+            <tr><th scope="row">luxury apartments in palakkad</th><td>3</td><td>2</td></tr>
+            <tr><th scope="row">spacious apartments in palakkad</th><td>3</td><td>3</td></tr>
+            <tr><th scope="row">2 bhk flats in palakkad</th><td>3</td><td>4</td></tr>
+            </tbody></table></div>
+          <p class="case-note">These are starting positions. Moving them to page 1 is the next stage of the project.</p><h4>Content delivered</h4><p class="case-note">4 pages worked on in October; 2 flats pages (2 BHK, 3 BHK) and 2 blogs in November.</p></div>
+          </div>
+        </details>
+        <p class="source">Data source: Google Search Console, GA4, Google Business Profile · Oct – Nov 2026</p>
+      </article>
+      <article class="case" id="leadlord">
+        <div class="case-top">
+          <div class="case-intro">
+            <div class="case-tags"><span class="tag">3 of 4 on page 1</span><span class="period">Oct 2026, first month</span></div>
+            <h3>Leadlord</h3>
+            <p class="meta">Digital marketing agency · Palakkad, Kerala</p>
+            <p class="case-text">I started SEO for Leadlord in October, working on its e-commerce, EdTech and travel marketing pages. These are the first month’s results.</p>
+            <a class="site-link" href="https://www.leadlord.in/" target="_blank" rel="noopener">leadlord.in <svg aria-hidden="true"><use href="#i-out"/></svg></a>
+          </div>
+          <div>
+          <ul class="results">
+          <li><b>100</b><span>Google clicks from 4.59K impressions, across 478 different queries</span></li>
+          <li><b>#2</b><span>on Google for “edtech marketing agency”</span></li>
+          <li><b>196</b><span>impressions in Google’s AI features</span></li>
+          </ul>
+          <div class="ranks">
+            <div class="ranks-label">4 agency keywords, Oct 2026</div>
+            <div class="dots" aria-hidden="true"><i class="t3"></i><i class="p1"></i><i class="p1"></i><i></i></div>
+            <div class="ranks-key"><span><i class="t3"></i>1 in top 3</span><span><i class="p1"></i>2 more on page 1</span><span><i></i>1 on page 2 or lower</span></div>
+          </div>
+          </div>
+        </div>
+        <ul class="chips" aria-label="Services delivered"><li>Service-page SEO</li><li>About-page SEO</li><li>Keyword tracking</li><li>GA4, GSC and Bing monitoring</li><li>AI-features monitoring</li><li>Monthly reporting</li></ul>
+        <details>
+          <summary><span class="more">View details</span><span class="less">Hide details</span><span class="sr"> for Leadlord</span><svg aria-hidden="true"><use href="#i-down"/></svg></summary>
+          <div class="case-detail">
+          <div><h4>First-month metrics</h4>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Leadlord metrics"><table class="metrics">
+            <thead><tr><th scope="col">Metric</th><th scope="col">Oct 2026</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Google clicks</th><td>100</td></tr>
+            <tr><th scope="row">Google impressions</th><td>4,590</td></tr>
+            <tr><th scope="row">Avg. CTR</th><td>2.2%</td></tr>
+            <tr><th scope="row">Avg. position</th><td>23.1</td></tr>
+            <tr><th scope="row">Website sessions (GA4)</th><td>1,276</td></tr>
+            <tr><th scope="row">Active users / new users</th><td>723 / 690</td></tr>
+            <tr><th scope="row">Organic Search sessions</th><td>273 (21.4%)</td></tr>
+            <tr><th scope="row">Organic engagement rate</th><td>62.64%</td></tr>
+            <tr><th scope="row">WhatsApp clicks (GA4)</th><td>8</td></tr>
+            <tr><th scope="row">Bing clicks / impressions</th><td>9 / 635</td></tr>
+            <tr><th scope="row">Google AI features impressions</th><td>196 <small>30 pages shown</small></td></tr>
+            </tbody></table></div></div>
+          <div><h4>Keyword positions, October</h4>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Leadlord keywords"><table class="kwt">
+            <thead><tr><th scope="col">Keyword</th><th scope="col">Page</th><th scope="col">Position</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">edtech marketing agency</th><td>1</td><td>2</td></tr>
+            <tr><th scope="row">digital growth company</th><td>1</td><td>4</td></tr>
+            <tr><th scope="row">seo agency in palakkad</th><td>1</td><td>7</td></tr>
+            <tr><th scope="row">marketing agency in palakkad</th><td>2</td><td>3</td></tr>
+            </tbody></table></div>
+          <h4>Pages worked on</h4><p class="case-note">E-commerce Marketing Agency, EdTech Marketing in Kerala, Travel &amp; Tourism Marketing Agency in Kerala, and About.</p></div>
+          </div>
+        <p class="case-note foot">Website sessions include a one-day spike in direct traffic on 5 October.</p>
+        </details>
+        <p class="source">Data source: Google Search Console, GA4, Google Business Profile · Oct 2026, first month</p>
+      </article>
+      <article class="case" id="looptales">
+        <div class="case-top">
+          <div class="case-intro">
+            <div class="case-tags"><span class="tag neutral">In progress</span><span class="period">July and Oct 2026</span></div>
+            <h3>Looptales KW</h3>
+            <p class="meta">Marketing, advertising and photography agency · Kuwait</p>
+            <p class="case-text">I handle on-page SEO for Looptales’ service pages and blogs in Kuwait. Search visibility is building, and rankings are the next focus.</p>
+            <a class="site-link" href="https://looptaleskw.com/" target="_blank" rel="noopener">looptaleskw.com <svg aria-hidden="true"><use href="#i-out"/></svg></a>
+          </div>
+          <div>
+          <ul class="results">
+          <li><b>3.04K</b><span>Google impressions in October, with 15 clicks</span></li>
+          <li><b>12</b><span>Kuwait keywords tracked across advertising, marketing and photography</span></li>
+          <li><b>7</b><span>WhatsApp clicks from 6 users in October, with click tracking now live</span></li>
+          </ul>
+          <div class="ranks">
+            <div class="ranks-label">12 Kuwait keywords, Oct 2026</div>
+            <div class="dots" aria-hidden="true"><i class="p1"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="ranks-key"><span><i class="p1"></i>1 on page 1</span><span><i></i>11 on page 2 or lower</span></div>
+          </div>
+          </div>
+        </div>
+        <ul class="chips" aria-label="Services delivered"><li>On-page SEO</li><li>Service pages and blogs</li><li>Kuwait keyword tracking</li><li>GA4, GSC and Bing monitoring</li><li>WhatsApp event tracking</li><li>Monthly reporting</li></ul>
+        <details>
+          <summary><span class="more">View details</span><span class="less">Hide details</span><span class="sr"> for Looptales KW</span><svg aria-hidden="true"><use href="#i-down"/></svg></summary>
+          <div class="case-detail">
+          <div><h4>Month by month</h4>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Looptales KW metrics"><table class="metrics">
+            <thead><tr><th scope="col">Metric</th><th scope="col">July 2026</th><th scope="col">Oct 2026</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Website users (GA4)</th><td>98 <small>active users</small></td><td>152</td></tr>
+            <tr><th scope="row">Organic Search users (GA4)</th><td>–</td><td>24 (15.8%)</td></tr>
+            <tr><th scope="row">Google clicks</th><td>–</td><td>15</td></tr>
+            <tr><th scope="row">Google impressions</th><td>–</td><td>3,040</td></tr>
+            <tr><th scope="row">Avg. CTR</th><td>–</td><td>0.5%</td></tr>
+            <tr><th scope="row">Avg. position</th><td>–</td><td>34.1</td></tr>
+            <tr><th scope="row">Keywords on page 1</th><td>5 of 12</td><td>1 of 12</td></tr>
+            <tr><th scope="row">Bing AI citations, 3-month view</th><td>52</td><td>–</td></tr>
+            <tr><th scope="row">WhatsApp clicks (GA4)</th><td>4</td><td>7</td></tr>
+            </tbody></table></div></div>
+          <div><h4>Keyword positions, October</h4>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Looptales KW keywords"><table class="kwt">
+            <thead><tr><th scope="col">Keyword</th><th scope="col">Page</th><th scope="col">Position</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Food photographer</th><td>1</td><td>6</td></tr>
+            <tr><th scope="row">Commercial Photographer</th><td>2</td><td>4</td></tr>
+            <tr><th scope="row">Headshot Photographer</th><td>2</td><td>5</td></tr>
+            <tr><th scope="row">photographers in Kuwait</th><td>2</td><td>8</td></tr>
+            <tr><th scope="row">Digital Marketing Agency</th><td>3</td><td>4</td></tr>
+            <tr><th scope="row">Wedding Photographer</th><td>3</td><td>5</td></tr>
+            <tr><th scope="row">Advertising Agency in Kuwait</th><td>3</td><td>8</td></tr>
+            <tr><th scope="row">Fashion Photographer</th><td>3</td><td>8</td></tr>
+            <tr><th scope="row">Marketing Agency</th><td>3</td><td>9</td></tr>
+            <tr><th scope="row">Event photographer kuwait</th><td>3</td><td>9</td></tr>
+            <tr><th scope="row">freelance photographer kuwait</th><td>4</td><td>5</td></tr>
+            <tr><th scope="row">Photography Agency</th><td>5</td><td>1</td></tr>
+            </tbody></table></div>
+          </div>
+          </div>
+        </details>
+        <p class="source">Data source: Google Search Console, GA4, Google Business Profile · July and Oct 2026</p>
+      </article>
+    </div>
+    <p class="case-note cases-foot">Search Console figures use 28-day windows ending near the end of each month. Keyword counts come from my manual ranking checks.</p>
+
+    <div class="more-clients">
+      <h2 class="title">More clients and keywords</h2>
+      <div class="client-grid">
+        <article class="project wide" id="nmsd">
+          <div>
+            <h3>NMSD Parts</h3><p class="meta">Automotive · Spare parts · Dubai, UAE</p>
+            <div class="kw-label">Ranked keywords</div>
+            <div class="kws"><span class="kw">car spare parts in dubai</span><span class="kw">opel Spare Parts in Dubai</span><span class="kw">chrysler Spare Parts in Dubai</span></div>
+          </div>
+          <div>
+            <div class="kw-label">Target keywords</div>
+            <div class="kws target"><span class="kw">auto spare parts in Dubai</span><span class="kw">car parts dealer in Dubai</span><span class="kw">car spare parts UAE</span><span class="kw">genuine car parts Dubai</span><span class="kw">auto parts shop in Dubai</span><span class="kw">buy car spare parts online UAE</span><span class="kw">Opel genuine parts Dubai</span><span class="kw">Opel parts dealer in Dubai</span><span class="kw">Opel spare parts UAE</span><span class="kw">Opel engine parts Dubai</span><span class="kw">Chrysler genuine parts Dubai</span><span class="kw">Chrysler parts dealer in Dubai</span><span class="kw">Chrysler spare parts UAE</span><span class="kw">Chrysler engine parts Dubai</span></div>
+          </div>
+        </article>
+        <article class="project">
+          <h3>LantenStay Resort</h3><p class="meta">Hospitality · Resort · Wayanad, Kerala</p>
+          <div class="kw-label">Ranked keywords</div>
+          <div class="kws"><span class="kw">forest resort in Wayanad</span><span class="kw">jungle resort in Wayanad</span><span class="kw">tent stay in Wayanad</span><span class="kw">camping in Wayanad</span><span class="kw">tree house Wayanad</span></div>
+        </article>
+        <article class="project">
+          <h3>Metcon TMT</h3><p class="meta">Manufacturing · Steel · Kerala, India</p>
+          <div class="kw-label">Ranked keywords</div>
+          <div class="kws"><span class="kw">TMT steel bar</span><span class="kw">TMT Bar company</span><span class="kw">TMT Bar manufacturer</span><span class="kw">TMT bar suppliers</span><span class="kw">TMT Bar Weight Calculator</span></div>
+        </article>
+        <article class="project">
+          <h3>Into The Roots Resort</h3><p class="meta">Hospitality · Family resort · Kochi, Kerala</p>
+          <div class="kw-label">Ranked keywords</div>
+          <div class="kws"><span class="kw">Best Family Resort in Kochi</span><span class="kw">Resort in Kochi For Family</span></div>
+        </article>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -322,6 +751,12 @@
         <span class="skill">Ahrefs</span>
         <span class="skill">Ubersuggest</span>
         <span class="skill">Web Analytics</span>
+        <span class="skill">Google Business Profile</span>
+        <span class="skill">GA4 Lead Tracking</span>
+        <span class="skill">Keyword Rank Tracking</span>
+        <span class="skill">AI Search Monitoring (GEO/AEO)</span>
+        <span class="skill">Guest Posting</span>
+        <span class="skill">Bing Webmaster Tools</span>
       </div>
     </div>
     <div>
@@ -371,99 +806,6 @@ document.querySelectorAll(".wa-link").forEach(a => a.href = `https://wa.me/${PHO
 document.querySelectorAll(".call-link").forEach(a => a.href = `tel:+${PHONE}`);
 document.getElementById("yr").textContent = new Date().getFullYear();
 
-/* ============ PROJECT DATA ============
-   IMPORTANT: the traffic numbers below are SAMPLE values.
-   Replace "traffic" with each client's real monthly organic clicks
-   from Google Search Console (Performance > Search results) before going live. */
-const MONTHS = ["Month 1","Month 2","Month 3","Month 4","Month 5","Month 6"];
-const PROJECTS = [
-  {
-    name: "LantenStay Resort", location: "Wayanad, Kerala", industry: "Hospitality · Resort",
-    traffic: [120, 210, 340, 520, 760, 980],
-    keywords: ["forest resort in Wayanad","jungle resort in Wayanad","tent stay in Wayanad","camping in Wayanad","tree house Wayanad"]
-  },
-  {
-    name: "Metcon TMT", location: "Kerala, India", industry: "Manufacturing · Steel",
-    traffic: [300, 420, 610, 850, 1100, 1450],
-    keywords: ["TMT steel bar","TMT Bar company","TMT Bar manufacturer","TMT bar suppliers","TMT Bar Weight Calculator"]
-  },
-  {
-    name: "NMSD Parts", location: "Dubai, UAE", industry: "Automotive · Spare Parts",
-    traffic: [90, 160, 250, 380, 520, 690],
-    keywords: ["car spare parts in dubai","opel Spare Parts in Dubai","chrysler Spare Parts in Dubai"]
-  },
-  {
-    name: "Looptales", location: "Kuwait", industry: "Advertising · Photography",
-    traffic: [150, 280, 460, 700, 980, 1320],
-    keywords: ["Advertising Agency in Kuwait","Headshot Photographer In Kuwait","Marketing Agency in Kuwait","Wedding photographer in Kuwait","Photography Agency in Kuwait","Digital Marketing Agency In Kuwait","freelance photographer kuwait","photographers in Kuwait","Digital Marketing In Kuwait","Photo Studio in Kuwait"]
-  },
-  {
-    name: "Into The Roots Resort", location: "Kochi, Kerala", industry: "Hospitality · Family Resort",
-    traffic: [80, 140, 230, 340, 470, 610],
-    keywords: ["Best Family Resort in Kochi","Resort in Kochi For Family"]
-  }
-];
-
-/* ============ RENDER ============ */
-const NAVY = "#16344f", BLUE = "#1a73e8", GRID = "#e3e8ee", TICK = "#7a8794";
-const grid = document.getElementById("projectGrid");
-
-function baseOptions() {
-  return {
-    responsive: true, maintainAspectRatio: false,
-    interaction: { mode: "index", intersect: false },
-    plugins: {
-      legend: { display: false },
-      tooltip: { backgroundColor: NAVY, padding: 10, displayColors: false,
-        callbacks: { label: c => `${c.parsed.y.toLocaleString()} organic clicks` } }
-    },
-    scales: {
-      x: { grid: { display: false }, ticks: { color: TICK, font: { size: 11 } } },
-      y: { beginAtZero: true, grid: { color: GRID }, border: { display: false }, ticks: { color: TICK, font: { size: 11 }, maxTicksLimit: 5 } }
-    }
-  };
-}
-
-function areaFill(ctx) {
-  const { chart } = ctx; const { chartArea, ctx: c } = chart;
-  if (!chartArea) return "rgba(26,115,232,.12)";
-  const g = c.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
-  g.addColorStop(0, "rgba(26,115,232,.28)"); g.addColorStop(1, "rgba(26,115,232,0)");
-  return g;
-}
-
-PROJECTS.forEach((p, i) => {
-  const first = p.traffic[0], last = p.traffic[p.traffic.length - 1];
-  const growth = Math.round((last - first) / first * 100);
-  const el = document.createElement("article");
-  el.className = "project";
-  el.innerHTML = `
-    <div class="project-head"><h3>${p.name}</h3><span class="tag">▲ Page 1 Rankings</span></div>
-    <div class="meta">${p.industry} · ${p.location}</div>
-    <div class="growth">
-      <div><b>+${growth}%</b><span>Organic traffic</span></div>
-      <div><b>${p.keywords.length}</b><span>Ranked keywords</span></div>
-      <div><b>${last.toLocaleString()}</b><span>Clicks / month</span></div>
-    </div>
-    <div class="chart-box"><canvas id="c${i}" role="img" aria-label="${p.name} organic traffic growth"></canvas></div>
-    <div class="kw-label">Ranked keywords</div>
-    <div class="kws">${p.keywords.map(k => `<span class="kw">${k}</span>`).join("")}</div>`;
-  grid.appendChild(el);
-
-  new Chart(document.getElementById("c" + i), {
-    type: "line",
-    data: { labels: MONTHS, datasets: [{ data: p.traffic, borderColor: BLUE, borderWidth: 2, backgroundColor: areaFill, fill: true, tension: .35, pointRadius: 0, pointHoverRadius: 5, pointHoverBackgroundColor: BLUE, pointHoverBorderColor: "#fff", pointHoverBorderWidth: 2 }] },
-    options: baseOptions()
-  });
-});
-
-// Combined overview
-const combined = MONTHS.map((_, m) => PROJECTS.reduce((s, p) => s + p.traffic[m], 0));
-new Chart(document.getElementById("overviewChart"), {
-  type: "line",
-  data: { labels: MONTHS, datasets: [{ data: combined, borderColor: NAVY, borderWidth: 2.5, backgroundColor: areaFill, fill: true, tension: .35, pointRadius: 4, pointBackgroundColor: NAVY, pointBorderColor: "#fff", pointBorderWidth: 2, pointHoverRadius: 7 }] },
-  options: baseOptions()
-});
 </script>
 </body>
 </html>
